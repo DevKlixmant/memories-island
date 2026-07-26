@@ -1,0 +1,27 @@
+{
+  "blockPaths": {
+    "exact": [],
+    "prefix": [
+      "supabase/migrations/"
+    ],
+    "rootRegex": [
+      "^migration[^/]*\\.sql$"
+    ]
+  },
+  "blockCommands": [
+    {
+      "regex": "\\bsupabase\\s+(db\\s+(push|reset|dump)|migration\\b)",
+      "reason": "BLOQUEADO: los comandos `supabase db push/reset/dump` y `supabase migration ...` los corre el usuario a mano — modifican la base de datos."
+    }
+  ],
+  "askCommands": [
+    {
+      "regex": "\\bgit\\s+commit\\b",
+      "reason": "`git commit` requiere tu confirmación explícita (regla CLAUDE.md). ¿Autorizas este commit?"
+    },
+    {
+      "regex": "\\bgit\\s+push\\b",
+      "reason": "`git push` requiere tu confirmación explícita (regla CLAUDE.md). ¿Autorizas este push?"
+    }
+  ]
+}
